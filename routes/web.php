@@ -10,7 +10,11 @@ Route::get('/', function () {
 Route::prefix('panel')->middleware('auth')->group(function (){
     Route::get('/dashboard', function() {
         return view('backend.dashboard.index');;
-    });
+    })->name('dashboard.index');
+    
+    Route::get('/genre', function() {
+        return view('backend.genre.index');;
+    })->name('genre.index');
 });
 
 Route::livewire('/post/create', 'pages::post.create');
