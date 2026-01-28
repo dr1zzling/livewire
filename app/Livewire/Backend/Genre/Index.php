@@ -38,13 +38,13 @@ class Index extends Component
 
     public function save($uuid = null)
     {
-
+        $uuid = $this->uuid;
         $this->validate([
             'name' => 'required|string|max:255|unique:genres,name,' . $uuid . ',uuid',
             'slug' => 'required|string|max:255|unique:genres,slug,' . $uuid . ',uuid'
         ]);
 
-        Genre::UpdateOrCreate(
+        Genre::updateOrCreate(
             [
                 'uuid' => $uuid
             ],
@@ -57,7 +57,7 @@ class Index extends Component
         $this->reset();
     }
 
-    public function updateName($value)
+    public function updatedName($value)
     {
         $this->slug = Str::slug($value);
     }
